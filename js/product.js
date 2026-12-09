@@ -25,7 +25,7 @@
   }
 
   function renderProduct() {
-    document.title = `${product.name} — Вольт`;
+    document.title = `${product.name} — Nether`;
     part('crumb').textContent = product.name;
     part('name').textContent = product.name;
     part('category').textContent = [product.category, product.brand].filter(Boolean).join(' · ');

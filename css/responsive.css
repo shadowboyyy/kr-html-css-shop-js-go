@@ -46,6 +46,18 @@ body {
 /* ---------- Маленькие телефоны (до 400px) ---------- */
 
 @media (max-width: 399px) {
+  .site-header__actions {
+    gap: 2px;
+  }
+
+  .site-header__actions .header-action {
+    padding-inline: 8px;
+  }
+
+  .site-header__logo .logo__mark {
+    display: none;
+  }
+
   .hero__actions .button {
     width: 100%;
   }
@@ -443,7 +455,7 @@ body {
     clip: auto;
   }
 
-  .header-action:not(.theme-toggle) {
+  .header-action:has(.header-action__text) {
     padding: 0 16px 0 12px;
   }
 

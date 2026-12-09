@@ -38,9 +38,12 @@ func TestCart(t *testing.T) {
 	request("POST", "/cart", "product=1&quantity=2", 303, "")
 	request("POST", "/cart", "product=1&quantity=100", 400, "")
 	request("POST", "/cart", "add=100", 400, "")
-	request("GET", "/cart", "", 200, "Итого <strong>166970 ₽</strong>")
-	request("POST", "/cart", "product=1&remove=1", 303, "")
-	request("GET", "/cart", "", 200, "Итого <strong>6990 ₽</strong>")
+	request("GET", "/cart", "", 200, money(166970))
+	request("POST", "/cart", "qty-1=3&qty-3=2", 303, "")
+	request("POST", "/cart", "qty-1=99&qty-3=100", 400, "")
+	request("GET", "/cart", "", 200, money(253950))
+	request("POST", "/cart", "qty-1=3&qty-3=1&delete=1", 303, "")
+	request("GET", "/cart", "", 200, money(6990))
 	cookie = nil
 	request("GET", "/cart", "", 200, "Корзина пуста")
 }

@@ -4,31 +4,101 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
   <title>Корзина — Nether</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="/css/cart.css">
+  <script>
+    try {
+      const theme = localStorage.getItem('volt-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/js/cart.js"></script>
 </head>
 <body>
-  <main class="container section">
-    <a class="link-arrow" href="/catalog.html">В каталог</a>
-    <h1 class="section__title">Корзина</h1>
-    {{range .Lines}}
-      <article class="cart-item">
-        <h2><a href="/product.html?id={{.ID}}">{{.Name}}</a></h2>
-        <p>{{.PriceText}} за штуку</p>
-        <form class="order-form__actions" action="/cart" method="post">
-          <input type="hidden" name="product" value="{{.ID}}">
-          <label for="quantity-{{.ID}}">Количество</label>
-          <input class="order-form__input cart-item__quantity" id="quantity-{{.ID}}" name="quantity" type="number" min="0" max="{{$.MaxQuantity}}" value="{{.Quantity}}" required>
-          <button class="button button--primary button--small" type="submit">Пересчитать</button>
-          <button class="button button--ghost button--small" type="submit" name="remove" value="1" formnovalidate>Удалить</button>
-        </form>
-        <p>Сумма позиции <strong>{{.Subtotal}} ₽</strong></p>
-      </article>
+  <a class="skip-link" href="#main">Перейти к корзине</a>
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="logo site-header__logo" href="index.html" aria-label="Nether — на главную">
+        <span class="logo__mark"><svg class="logo__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="logo__text">Nether</span>
+      </a>
+
+      <div class="site-header__actions">
+        <a class="header-action header-action--active" href="/cart" aria-current="page" aria-label="Корзина" title="Корзина">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.4 12h11.8l2.3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        </a>
+        <a class="header-action" href="account.html"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="header-action__text">Кабинет</span></a>
+        <button class="header-action theme-toggle" type="button" aria-pressed="false" aria-label="Тёмная тема">
+          <span class="theme-toggle__icon theme-toggle__icon--moon"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
+          <span class="theme-toggle__icon theme-toggle__icon--sun"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        </button>
+        <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+          <span class="site-header__toggle-icon site-header__toggle-icon--open"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+          <span class="site-header__toggle-icon site-header__toggle-icon--close"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+        <a class="site-nav__phone" href="tel:+79000000000"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+7 (900) 000‑00‑00</span></a>
+      </nav>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+  <main class="container cart" id="main">
+    <a class="cart-back" href="/catalog.html">‹ В каталог</a>
+    <h1 class="cart-title">Корзина</h1>
+    {{if .Lines}}
+    <form class="cart-layout" action="/cart" method="post" id="cart-form">
+      <div class="cart-items">
+        {{range .Lines}}
+        <article class="cart-row" data-cart-line>
+          <a class="cart-photo" href="/product.html?id={{.ID}}" aria-label="{{.Name}}">
+            <img src="/{{.Image}}" alt="{{.Alt}}" width="200" height="180">
+          </a>
+          <div class="cart-details">
+            <p class="cart-category">{{.Category}}</p>
+            <h2><a href="/product.html?id={{.ID}}">{{.Name}}</a></h2>
+            <p class="cart-unit">{{.PriceText}} за штуку</p>
+            <div class="cart-actions">
+              <div class="cart-quantity">
+                <button type="button" data-step="-1" aria-label="Уменьшить количество {{.Name}}">−</button>
+                <input type="number" id="quantity-{{.ID}}" name="qty-{{.ID}}" data-price="{{.Price}}" value="{{.Quantity}}" min="0" max="{{$.MaxQuantity}}" required aria-label="Количество {{.Name}}">
+                <button type="button" data-step="1" aria-label="Увеличить количество {{.Name}}">+</button>
+              </div>
+              <button class="cart-remove" type="submit" name="delete" value="{{.ID}}" aria-label="Удалить {{.Name}}">Удалить</button>
+            </div>
+          </div>
+          <p class="cart-subtotal"><span class="visually-hidden">Сумма позиции </span><strong data-subtotal>{{money .Subtotal}}</strong></p>
+        </article>
+        {{end}}
+      </div>
+      <aside class="cart-summary" aria-labelledby="total-label">
+        <h2 id="total-label">Итого</h2>
+        <p class="cart-total" data-total>{{money .Total}}</p>
+        <button class="button button--primary" type="submit">Пересчитать</button>
+        <p class="cart-status" data-cart-status role="status"></p>
+      </aside>
+    </form>
     {{else}}
+    <div class="cart-empty">
       <p>Корзина пуста.</p>
+      <a class="button button--primary" href="/catalog.html">Выбрать товары</a>
+    </div>
     {{end}}
-    <h2 class="cart-item">Итого <strong>{{.Total}} ₽</strong></h2>
   </main>
 </body>
 </html>

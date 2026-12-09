@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"embed"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"html/template"
 	"io/fs"
@@ -25,6 +26,9 @@ type product struct {
 	Name      string
 	Price     int
 	PriceText string
+	Image     string
+	Alt       string
+	Category  string
 }
 
 type cartLine struct {
@@ -75,7 +79,7 @@ func (s *shop) handler() http.Handler {
 		mux.Handle("GET "+prefix, static)
 	}
 
-	const cartLink = `<li class="site-nav__item"><a class="site-nav__link" href="/cart">Корзина</a></li>`
+	const cartLink = `<a class="header-action" href="/cart" aria-label="Корзина" title="Корзина"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></a>`
 	const addForm = `<form action="/cart" method="post" class="product-card__button"><button class="button button--ghost button--small" type="submit" name="add" value="%d" %s>В корзину</button></form>`
 	replacements := []string{"<!-- go:cart-link -->", cartLink,
 		"<!-- go:cart-add-product -->", fmt.Sprintf(addForm, s.products[0].ID, `data-pp="cart-add"`)}
@@ -100,7 +104,15 @@ func (s *shop) handler() http.Handler {
 	return http.NewCrossOriginProtection().Handler(mux)
 }
 
-var cartTemplate = template.Must(template.ParseFS(files, "cart.tmpl"))
+func money(value int) string {
+	digits := strconv.Itoa(value)
+	for i := len(digits) - 3; i > 0; i -= 3 {
+		digits = digits[:i] + " " + digits[i:]
+	}
+	return digits + " ₽"
+}
+
+var cartTemplate = template.Must(template.New("cart.tmpl").Funcs(template.FuncMap{"money": money}).ParseFS(files, "cart.tmpl"))
 
 func (s *shop) showCart(w http.ResponseWriter, r *http.Request) {
 	view := cartView{MaxQuantity: maxQuantity}
@@ -132,28 +144,49 @@ func (s *shop) changeCart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Цена берётся из каталога. Форма передаёт только товар и количество.
-	add := r.PostForm.Get("add")
-	id, _ := strconv.Atoi(r.PostForm.Get("product"))
-	quantity := 0
-	if add != "" {
-		id, _ = strconv.Atoi(add)
-	} else if !r.PostForm.Has("remove") {
-		var err error
-		quantity, err = strconv.Atoi(r.PostForm.Get("quantity"))
-		if err != nil || quantity < 0 || quantity > maxQuantity {
-			http.Error(w, "Укажите количество от 0 до 99", http.StatusBadRequest)
+	// Сначала проверяем весь набор изменений, затем применяем его целиком.
+	changes := make(map[int]int)
+	validProduct := func(raw string) (int, bool) {
+		for _, product := range s.products {
+			if raw == strconv.Itoa(product.ID) {
+				return product.ID, true
+			}
+		}
+		return 0, false
+	}
+	setQuantity := func(rawID, rawQty string) bool {
+		id, ok := validProduct(rawID)
+		qty, err := strconv.Atoi(rawQty)
+		if !ok || err != nil || qty < 0 || qty > maxQuantity {
+			return false
+		}
+		changes[id] = qty
+		return true
+	}
+	for key, values := range r.PostForm {
+		if rawID, ok := strings.CutPrefix(key, "qty-"); ok {
+			if len(values) != 1 || !setQuantity(rawID, values[0]) {
+				http.Error(w, "Проверьте товар и количество (0–99)", http.StatusBadRequest)
+				return
+			}
+		}
+	}
+	if rawID := r.PostForm.Get("product"); rawID != "" {
+		qty := r.PostForm.Get("quantity")
+		if r.PostForm.Has("remove") {
+			qty = "0"
+		}
+		if !setQuantity(rawID, qty) {
+			http.Error(w, "Проверьте товар и количество (0–99)", http.StatusBadRequest)
 			return
 		}
 	}
-	found := false
-	for _, product := range s.products {
-		if product.ID == id {
-			found = true
-			break
-		}
+	if id := r.PostForm.Get("delete"); id != "" && !setQuantity(id, "0") {
+		http.Error(w, "Товар не найден", http.StatusBadRequest)
+		return
 	}
-	if !found {
+	addID, add := validProduct(r.PostForm.Get("add"))
+	if (r.PostForm.Has("add") && !add) || (!add && len(changes) == 0) {
 		http.Error(w, "Товар не найден", http.StatusBadRequest)
 		return
 	}
@@ -170,25 +203,33 @@ func (s *shop) changeCart(w http.ResponseWriter, r *http.Request) {
 		http.SetCookie(w, &http.Cookie{Name: "nether-cart", Value: id, Path: "/cart",
 			HttpOnly: true, Secure: r.TLS != nil, SameSite: http.SameSiteStrictMode})
 	}
-	if add != "" {
-		quantity = min(cart[id]+1, maxQuantity)
+	if add {
+		changes[addID] = min(cart[addID]+1, maxQuantity)
 	}
-	if quantity == 0 {
-		delete(cart, id)
-	} else {
-		cart[id] = quantity
+	for id, quantity := range changes {
+		if quantity == 0 {
+			delete(cart, id)
+		} else {
+			cart[id] = quantity
+		}
 	}
 	s.mu.Unlock()
+	if r.Header.Get("Accept") == "application/json" {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
 	http.Redirect(w, r, "/cart", http.StatusSeeOther)
 }
 
 func main() {
+	addr := flag.String("addr", "127.0.0.1:8080", "адрес HTTP-сервера")
+	flag.Parse()
 	shop, err := newShop()
 	if err != nil {
 		log.Fatal(err)
 	}
 	server := &http.Server{
-		Addr:              "127.0.0.1:8080",
+		Addr:              *addr,
 		Handler:           shop.handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 	}

@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#f5f3ee">
   <meta name="color-scheme" content="light dark">
   <title>Каталог товаров — Nether</title>
+  <link rel="canonical" href="https://shadowboyyy.github.io/kr1-html-css-shop/catalog.html">
+  <meta property="og:url" content="https://shadowboyyy.github.io/kr1-html-css-shop/catalog.html">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +65,7 @@
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <!-- go:cart-link -->
         </ul>
         <a class="site-nav__phone" href="tel:+79000000000"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+7 (900) 000‑00‑00</span></a>
       </nav>
@@ -164,8 +167,12 @@
             <article class="product-card product-card--expandable" id="product-1" data-category="consoles" data-price="79990" data-badge="hit" data-sale="false" data-index="1">
       <div class="product-card__media">
         <picture>
-  <source type="image/webp" srcset="images/tovar1-320.webp 320w, images/tovar1-447.webp 447w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw">
-  <img class="product-card__image" src="images/tovar1.jpeg" srcset="images/tovar1-320.jpg 320w, images/tovar1.jpeg 447w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" alt="Игровая консоль Sony PlayStation 5 Pro в белом корпусе" width="447" height="447" loading="lazy" decoding="async">
+  <source type="image/webp" srcset="images/tovar1-320.webp 320w, images/tovar1-447.webp 447w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, 46vw">
+  <img class="product-card__image" src="images/tovar1.jpeg"
+       alt="Игровая консоль Sony PlayStation 5 Pro в белом корпусе"
+       srcset="images/tovar1-320.jpg 320w, images/tovar1.jpeg 447w"
+       sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, 46vw"
+       width="447" height="447" loading="lazy" decoding="async">
 </picture>
       </div>
       <span class="product-card__badge product-card__badge--hit">Хит</span>
@@ -179,6 +186,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>79 990 ₽</p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Sony PlayStation 5 Pro" data-price="79 990 ₽" aria-label="Заказать: Sony PlayStation 5 Pro">Заказать</button>
+        <!-- go:cart-add-1 -->
       </div>
       <div class="product-card__details" id="details-1" role="region" aria-labelledby="toggle-1" hidden>
         <div class="product-card__details-inner">
@@ -217,8 +225,8 @@
             <article class="product-card product-card--expandable" id="product-2" data-category="style" data-price="34990" data-badge="new" data-sale="false" data-index="2">
       <div class="product-card__media">
         <picture>
-  <source type="image/webp" srcset="images/tovar2-320.webp 320w, images/tovar2-577.webp 577w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw">
-  <img class="product-card__image" src="images/tovar2.jpeg" srcset="images/tovar2-320.jpg 320w, images/tovar2.jpeg 577w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" alt="Кроссовки Raf Simons Ozweego III с чёрным верхом и красной подошвой" width="577" height="346" loading="lazy" decoding="async">
+  <source type="image/webp" srcset="images/tovar2-320.webp 320w, images/tovar2-577.webp 577w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, 46vw">
+  <img class="product-card__image" src="images/tovar2.jpeg" srcset="images/tovar2-320.jpg 320w, images/tovar2.jpeg 577w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, 46vw" alt="Кроссовки Raf Simons Ozweego III с чёрным верхом и красной подошвой" width="577" height="346" loading="lazy" decoding="async">
 </picture>
       </div>
       <span class="product-card__badge product-card__badge--new">Новинка</span>
@@ -232,6 +240,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>34 990 ₽</p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Кроссовки Raf Simons Ozweego III" data-price="34 990 ₽" aria-label="Заказать: Кроссовки Raf Simons Ozweego III">Заказать</button>
+        <!-- go:cart-add-2 -->
       </div>
       <div class="product-card__details" id="details-2" role="region" aria-labelledby="toggle-2" hidden>
         <div class="product-card__details-inner">
@@ -270,8 +279,8 @@
             <article class="product-card product-card--expandable" id="product-3" data-category="games" data-price="6990" data-badge="sale" data-sale="true" data-index="3">
       <div class="product-card__media">
         <picture>
-  <source type="image/webp" srcset="images/tovar3-320.webp 320w, images/tovar3-480.webp 480w, images/tovar3-739.webp 739w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw">
-  <img class="product-card__image" src="images/tovar3.jpeg" srcset="images/tovar3-320.jpg 320w, images/tovar3-480.jpg 480w, images/tovar3.jpeg 739w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" alt="Обложка игры Grand Theft Auto VI" width="739" height="415" loading="lazy" decoding="async">
+  <source type="image/webp" srcset="images/tovar3-320.webp 320w, images/tovar3-480.webp 480w, images/tovar3-739.webp 739w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, 46vw">
+  <img class="product-card__image" src="images/tovar3.jpeg" srcset="images/tovar3-320.jpg 320w, images/tovar3-480.jpg 480w, images/tovar3.jpeg 739w" sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, 46vw" alt="Обложка игры Grand Theft Auto VI" width="739" height="415" loading="lazy" decoding="async">
 </picture>
       </div>
       <span class="product-card__badge product-card__badge--sale">Акция</span>
@@ -285,6 +294,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>6 990 ₽ <s class="product-card__price-old"><span class="visually-hidden">Старая цена: </span>7 990 ₽</s></p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Grand Theft Auto VI" data-price="6 990 ₽" aria-label="Заказать: Grand Theft Auto VI">Заказать</button>
+        <!-- go:cart-add-3 -->
       </div>
       <div class="product-card__details" id="details-3" role="region" aria-labelledby="toggle-3" hidden>
         <div class="product-card__details-inner">
@@ -335,6 +345,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>6 490 ₽</p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Беспроводной геймпад Nether G1" data-price="6 490 ₽" aria-label="Заказать: Беспроводной геймпад Nether G1">Заказать</button>
+        <!-- go:cart-add-4 -->
       </div>
       <div class="product-card__details" id="details-4" role="region" aria-labelledby="toggle-4" hidden>
         <div class="product-card__details-inner">
@@ -385,6 +396,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>12 990 ₽</p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Наушники Nether H2" data-price="12 990 ₽" aria-label="Заказать: Наушники Nether H2">Заказать</button>
+        <!-- go:cart-add-5 -->
       </div>
       <div class="product-card__details" id="details-5" role="region" aria-labelledby="toggle-5" hidden>
         <div class="product-card__details-inner">
@@ -435,6 +447,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>8 990 ₽ <s class="product-card__price-old"><span class="visually-hidden">Старая цена: </span>10 990 ₽</s></p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Механическая клавиатура Nether K87" data-price="8 990 ₽" aria-label="Заказать: Механическая клавиатура Nether K87">Заказать</button>
+        <!-- go:cart-add-6 -->
       </div>
       <div class="product-card__details" id="details-6" role="region" aria-labelledby="toggle-6" hidden>
         <div class="product-card__details-inner">
@@ -485,6 +498,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>4 490 ₽</p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Игровая мышь Nether M7" data-price="4 490 ₽" aria-label="Заказать: Игровая мышь Nether M7">Заказать</button>
+        <!-- go:cart-add-7 -->
       </div>
       <div class="product-card__details" id="details-7" role="region" aria-labelledby="toggle-7" hidden>
         <div class="product-card__details-inner">
@@ -535,6 +549,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>27 990 ₽</p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Монитор Nether 27″ QHD 165 Гц" data-price="27 990 ₽" aria-label="Заказать: Монитор Nether 27″ QHD 165 Гц">Заказать</button>
+        <!-- go:cart-add-8 -->
       </div>
       <div class="product-card__details" id="details-8" role="region" aria-labelledby="toggle-8" hidden>
         <div class="product-card__details-inner">
@@ -585,6 +600,7 @@
       <div class="product-card__footer">
         <p class="product-card__price"><span class="visually-hidden">Цена: </span>5 990 ₽ <s class="product-card__price-old"><span class="visually-hidden">Старая цена: </span>6 990 ₽</s></p>
         <button class="button button--primary button--small product-card__button" type="button" data-product="Портативная колонка Nether S1" data-price="5 990 ₽" aria-label="Заказать: Портативная колонка Nether S1">Заказать</button>
+        <!-- go:cart-add-9 -->
       </div>
       <div class="product-card__details" id="details-9" role="region" aria-labelledby="toggle-9" hidden>
         <div class="product-card__details-inner">

@@ -58,10 +58,6 @@ body {
   .hero__sticker span {
     font-size: 18px;
   }
-
-  .product-card__footer .button {
-    width: 100%;
-  }
 }
 
 /* Чат на телефоне занимает всю ширину экрана */
@@ -76,9 +72,49 @@ body {
   }
 }
 
-/* Таблица характеристик на телефоне — карточное представление:
-   каждая строка становится карточкой «параметр — значение», без прокрутки вбок */
 @media (max-width: 639px) {
+  .products-grid {
+    gap: 10px;
+  }
+
+  .products-grid .product-card__media {
+    padding: 10px;
+  }
+
+  .product-card__badge {
+    top: 8px;
+    left: 8px;
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  .product-card__body,
+  .product-card__footer {
+    padding-inline: 10px;
+  }
+
+  .product-card__title,
+  .product-card__price {
+    font-size: 16px;
+  }
+
+  .product-card__description {
+    font-size: 13px;
+  }
+
+  .product-card__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 12px;
+  }
+
+  .product-card__footer .button {
+    width: 100%;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+
+  /* Таблица характеристик на телефоне без прокрутки вбок. */
   .product-table {
     min-width: 0;
   }
@@ -145,7 +181,6 @@ body {
 /* ---------- Небольшие планшеты: от 640px ---------- */
 
 @media (min-width: 640px) {
-  .products-grid,
   .features,
   .contact-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));

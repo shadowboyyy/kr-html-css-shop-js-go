@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Корзина — Nether</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <main class="container section">
+    <a class="link-arrow" href="/catalog.html">В каталог</a>
+    <h1 class="section__title">Корзина</h1>
+    {{range .Lines}}
+      <article class="cart-item">
+        <h2><a href="/product.html?id={{.ID}}">{{.Name}}</a></h2>
+        <p>{{.PriceText}} за штуку</p>
+        <form class="order-form__actions" action="/cart" method="post">
+          <input type="hidden" name="product" value="{{.ID}}">
+          <label for="quantity-{{.ID}}">Количество</label>
+          <input class="order-form__input cart-item__quantity" id="quantity-{{.ID}}" name="quantity" type="number" min="0" max="{{$.MaxQuantity}}" value="{{.Quantity}}" required>
+          <button class="button button--primary button--small" type="submit">Пересчитать</button>
+          <button class="button button--ghost button--small" type="submit" name="remove" value="1" formnovalidate>Удалить</button>
+        </form>
+        <p>Сумма позиции <strong>{{.Subtotal}} ₽</strong></p>
+      </article>
+    {{else}}
+      <p>Корзина пуста.</p>
+    {{end}}
+    <h2 class="cart-item">Итого <strong>{{.Total}} ₽</strong></h2>
+  </main>
+</body>
+</html>

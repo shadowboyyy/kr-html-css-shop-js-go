@@ -26,6 +26,12 @@
 
   function renderProduct() {
     document.title = `${product.name} — Nether`;
+    document.querySelector('meta[name="description"]').content = product.short;
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = `https://shadowboyyy.github.io/kr1-html-css-shop/product.html?id=${product.id}`;
+    document.head.append(canonical);
+
     part('crumb').textContent = product.name;
     part('name').textContent = product.name;
     part('category').textContent = [product.category, product.brand].filter(Boolean).join(' · ');
@@ -66,6 +72,12 @@
     order.dataset.price = product.priceText;
     order.setAttribute('aria-label', `Заказать: ${product.name}`);
     part('order-link').href = `order.html?product=${product.id}`;
+
+    const cartButton = part('cart-add');
+    if (cartButton) {
+      cartButton.value = product.id;
+      cartButton.setAttribute('aria-label', `В корзину: ${product.name}`);
+    }
 
     const fav = part('fav');
     fav.dataset.fav = product.id;

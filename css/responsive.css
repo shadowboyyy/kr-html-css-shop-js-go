@@ -87,7 +87,7 @@ body {
 @media (max-width: 767px) {
   .site-footer__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     grid-template-areas:
       "brand brand"
       "shop contacts"
@@ -132,13 +132,20 @@ body {
     text-align: right;
   }
 
+  .site-footer__list--contacts {
+    font-size: clamp(10px, 3vw, 15px);
+  }
+
   .site-footer__list--contacts li {
     justify-content: flex-end;
-    overflow-wrap: anywhere;
+    gap: 5px;
+    white-space: nowrap;
   }
 
   .site-footer__list--contacts .icon {
     flex-shrink: 0;
+    width: 1.15em;
+    height: 1.15em;
   }
 
   .site-footer .socials {
@@ -150,6 +157,84 @@ body {
 
   .site-footer__copy {
     grid-area: copy;
+  }
+
+  .features,
+  .timeline,
+  .contact-cards,
+  .reviews-grid,
+  .account-stats,
+  .favorites-grid,
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .feature,
+  .timeline__item,
+  .contact-card,
+  .review-card,
+  .account-stats__item,
+  .fav-card,
+  .related-card {
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .feature__icon,
+  .contact-card__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .feature__icon .icon,
+  .contact-card__icon .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .feature__title,
+  .timeline__title,
+  .contact-card__value {
+    font-size: 15px;
+  }
+
+  .feature__text,
+  .timeline__item p,
+  .contact-card__note,
+  .review-card__text {
+    font-size: 13px;
+  }
+
+  .contact-card__value[href^="mailto:"],
+  .contact-card__value[href^="tel:"] {
+    font-family: var(--font-body);
+    font-size: clamp(11px, 3.25vw, 15px);
+  }
+
+  .timeline__year,
+  .account-stats__item dd {
+    font-size: 24px;
+  }
+
+  .review-card__author {
+    gap: var(--space-sm);
+  }
+
+  .review-card__avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .related-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .fav-card__actions .button {
+    padding-inline: var(--space-sm);
+    font-size: 13px;
   }
 
   .products-grid--catalog {

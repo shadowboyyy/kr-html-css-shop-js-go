@@ -4,8 +4,8 @@
 
 ## Ссылки
 
-- GitHub Pages: https://shadowboyyy.github.io/kr1-html-css-shop/
-- Репозиторий: https://github.com/shadowboyyy/kr1-html-css-shop
+- GitHub Pages: https://shadowboyyy.github.io/kr-html-css-shop-js-go/
+- Репозиторий: https://github.com/shadowboyyy/kr-html-css-shop-js-go
 
 ## Как открыть
 
@@ -52,7 +52,7 @@ python3 -m http.server 8000
 ## Структура проекта
 
 ```text
-kr1-html-css-shop/
+kr-html-css-shop-js-go/
 ├── index.html
 ├── catalog.html
 ├── product.html
@@ -206,7 +206,7 @@ Lighthouse 12.6.1, категория Accessibility, 25.11.2026. Отчёты с
 | Доступность | один `h1`, порядок заголовков, `nav`, видимый фокус, `label`, `alt`, контраст, доступное модальное окно |
 | Lighthouse | 100 из 100 на всех 7 страницах, отчёты в `lighthouse/` |
 | README | описаны адаптивные решения, доступность, Lighthouse, проверенные ширины, ссылка на GitHub Pages, ФИО и группа |
-| Публикация | GitHub Pages: https://shadowboyyy.github.io/kr1-html-css-shop/ |
+| Публикация | GitHub Pages: https://shadowboyyy.github.io/kr-html-css-shop-js-go/ |
 
 Самостоятельные доработки сверх базового варианта:
 

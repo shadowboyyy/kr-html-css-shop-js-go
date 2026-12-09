@@ -84,6 +84,42 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .site-footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-md);
+    padding-bottom: var(--space-sm);
+  }
+
+  .site-footer__brand,
+  .site-footer__column:has(.site-footer__list--contacts) {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__column:has(.site-footer__list--contacts) {
+    text-align: center;
+  }
+
+  .site-footer__list--contacts {
+    justify-items: center;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column-reverse;
+    padding-top: 0;
+    border-top: 0;
+    text-align: center;
+  }
+
+  .products-grid--catalog {
+    grid-auto-flow: row;
+  }
+
+  .product-card--expandable:not(.product-card--open) .product-card__description {
+    display: none;
+  }
+}
+
 @media (max-width: 639px) {
   .products-grid {
     gap: 10px;

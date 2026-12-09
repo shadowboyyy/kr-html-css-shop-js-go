@@ -29,7 +29,7 @@
     document.querySelector('meta[name="description"]').content = product.short;
     const canonical = document.createElement('link');
     canonical.rel = 'canonical';
-    canonical.href = `https://shadowboyyy.github.io/kr1-html-css-shop/product.html?id=${product.id}`;
+    canonical.href = `https://shadowboyyy.github.io/kr-html-css-shop-js-go/product.html?id=${product.id}`;
     document.head.append(canonical);
 
     part('crumb').textContent = product.name;

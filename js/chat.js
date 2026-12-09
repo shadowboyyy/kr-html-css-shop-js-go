@@ -14,7 +14,7 @@
 
   const HISTORY_KEY = 'volt-chat';
   const SEEN_KEY = 'volt-chat-seen';
-  const PHONE = '<a href="tel:+79000000000">+7 (900) 000-00-00</a>';
+  const PHONE = '<a href="tel:+79939003128">+7 (993) 900‑31‑28</a>';
 
   const GREETING = 'Здравствуйте! Я консультант «Nether». Подскажу по доставке, оплате и гарантии и помогу выбрать товар. Выберите вопрос ниже или напишите свой.';
 
